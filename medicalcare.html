@@ -1,0 +1,269 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title>Pet Medical Care | Tropapets</title>
+  <link rel="stylesheet" href="css/style.css" />
+  <style>
+    body {
+      font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+      margin: 0;
+      padding: 0;
+      background-color: #fffaf4;
+    }
+
+    .page-header {
+      background-color:#fa8a27;
+      padding: 10px 20px;
+      text-align: center;
+      color: white;
+    }
+
+    .page-header h1 {
+      font-size: 30px;
+      margin-bottom: 10px;
+    }
+
+    .page-header p {
+      font-size: 18px;
+      margin: 0;
+    }
+
+    .back-home-wrapper {
+      text-align: center;
+      margin: 20px 0;
+    }
+
+    .back-home-btn {
+      display: inline-block;
+      padding: 10px 25px;
+      background-color: #21c9f8;
+      color: white;
+      border-radius: 25px;
+      font-weight: bold;
+      font-size: 16px;
+      text-decoration: none;
+      transition: background-color 0.3s ease;
+    }
+
+    .back-home-btn:hover {
+      background-color:#fa8a27;
+    }
+
+    .care-section {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+      gap: 30px;
+      padding: 40px;
+      max-width: 1200px;
+      margin: auto;
+    }
+
+    .care-item {
+      background-color:#21c9f8;
+      border-radius: 12px;
+      box-shadow: 0 4px 10px rgba(0,0,0,0.08);
+      padding: 20px;
+      text-align: center;
+      transition: transform 0.3s ease;
+    }
+
+    .care-item:hover {
+      background-color: #fa8a27;
+    }
+
+    .care-item img {
+      width: 100%;
+      height: 200px;
+      object-fit: cover;
+      border-radius: 10px;
+      margin-bottom: 15px;
+    }
+
+    .care-item h2 {
+      font-size: 20px;
+      margin-bottom: 10px;
+      color: black;
+    }
+
+    .care-item p {
+      font-size: 16px;
+      color: black;
+    }
+
+    .care-item strong {
+      display: block;
+      margin-top: 10px;
+      font-size: 18px;
+      color: black;
+    }
+
+    .book-btn {
+      display: inline-block;
+      margin-top: 12px;
+      padding: 10px 20px;
+      background-color: #ffb347;
+      color: white;
+      border: none;
+      border-radius: 20px;
+      font-size: 15px;
+      cursor: pointer;
+      transition: background-color 0.3s ease;
+    }
+
+    .book-btn:hover {
+      background-color: #ffb347;
+    }
+
+    footer {
+      text-align: center;
+      padding: 20px;
+      background-color: #fa8a27;
+      color: white;
+      margin-top: 40px;
+    }
+  </style>
+
+  <script>
+    function bookNow() {
+      alert("Thank you for booking with Tropapets! We will contact you shortly.");
+    }
+  </script>
+</head>
+<body>
+
+  <header class="page-header">
+    <h1>Pet Medical Care</h1>
+    <p>Quality healthcare services for your beloved pets!</p>
+  </header>
+
+  <div class="back-home-wrapper">
+    <a href="index.html" class="back-home-btn">← Back to Home</a>
+  </div>
+
+  <section class="care-section">
+    <div class="care-item">
+      <img src="image/medicalcheckup.jpg" alt="General Check-Up" />
+      <h2>General Check-Up</h2>
+      <p>Basic health screening for cats and dogs.</p>
+      <strong>₱500.00-₱800.00</strong>
+      <button class="book-btn" onclick="bookNow()">Book Now</button>
+    </div>
+
+    <div class="care-item">
+      <img src="image/medicalvaccine.png" alt="Vaccination" />
+      <h2>Vaccination</h2>
+      <p>Core and optional vaccinations available.</p>
+      <strong>₱800.00-₱2000.00</strong>
+      <button class="book-btn" onclick="bookNow()">Book Now</button>
+    </div>
+
+    <div class="care-item">
+      <img src="image/medicaldental.jpg" alt="Dental Care" />
+      <h2>Dental care</h2>
+      <p>Bath, nail trim, ear cleaning and more.</p>
+      <strong>₱1,500 to ₱4,000</strong>
+      <button class="book-btn" onclick="bookNow()">Book Now</button>
+    </div>
+
+    <div class="care-item">
+      <img src="image/medicaldeworming.webp" alt="Deworming" />
+      <h2>Deworming</h2>
+      <p>Protect your pets from internal parasites.</p>
+      <strong>₱300.00- ₱800.00</strong>
+      <button class="book-btn" onclick="bookNow()">Book Now</button>
+    </div>
+
+    <div class="care-item">
+      <img src="image/medicalspay.jpg" alt="Spay/Neuter Surgery" />
+      <h2>Spay/Neuter</h2>
+      <p>Safe reproductive surgery for pets.</p>
+      <strong>₱1,500.00-₱2,500.00</strong>
+      <button class="book-btn" onclick="bookNow()">Book Now</button>
+    </div>
+  </section>
+
+  <footer>
+    <p>© 2025 Tropapets. All rights reserved.</p>
+  </footer>
+  <div id="chatbot-icon" style="position: fixed; bottom: 20px; right: 20px; background-color: #fa8a27; color: white; padding: 15px; border-radius: 50%; cursor: pointer; box-shadow: 0 4px 8px rgba(0,0,0,0.3); z-index: 1000;">
+    💬
+  </div>
+  
+  
+  <div id="chatbot-window" style="display: none; position: fixed; bottom: 80px; right: 20px; width: 300px; height: 400px; background-color: white; border: 2px solid #fa8a27; border-radius: 20px; box-shadow: 0 4px 12px rgba(0,0,0,0.3); overflow: hidden; font-family: 'Poppins', sans-serif; z-index: 1000;">
+    <div style="background-color: #fa8a27; color: white; padding: 10px; text-align: center; font-weight: bold;">
+      Tropapets Assistance
+    </div>
+    <div id="chat-messages" style="padding: 10px; height: 300px; overflow-y: auto; font-size: 14px;"></div>
+    <div style="display: flex; border-top: 1px solid #ccc;">
+      <input id="user-input" type="text" placeholder="Type a message..." style="flex: 1; border: none; padding: 10px; font-size: 14px;">
+      <button id="send-btn" style="background-color: #fa8a27; border: none; color: white; padding: 10px 15px; cursor: pointer;">Send</button>
+    </div>
+  </div>
+  
+  <script>
+    const chatbotIcon = document.getElementById('chatbot-icon');
+    const chatbotWindow = document.getElementById('chatbot-window');
+    const sendBtn = document.getElementById('send-btn');
+    const userInput = document.getElementById('user-input');
+    const chatMessages = document.getElementById('chat-messages');
+  
+    
+    chatbotIcon.addEventListener('click', () => {
+      chatbotWindow.style.display = chatbotWindow.style.display === 'none' ? 'block' : 'none';
+    });
+  
+   
+    sendBtn.addEventListener('click', sendMessage);
+    userInput.addEventListener('keypress', function (e) {
+      if (e.key === 'Enter') {
+        sendMessage();
+      }
+    });
+  
+    function sendMessage() {
+      const message = userInput.value.trim();
+      if (message) {
+        displayMessage('You: ' + message, 'user');
+        botReply(message);
+        userInput.value = '';
+      }
+    }
+  
+  
+    function displayMessage(message, sender) {
+      const msgDiv = document.createElement('div');
+      msgDiv.textContent = message;
+      msgDiv.style.margin = '5px 0';
+      msgDiv.style.color = sender === 'bot' ? '#fa8a27' : '#333';
+      chatMessages.appendChild(msgDiv);
+      chatMessages.scrollTop = chatMessages.scrollHeight;
+    }
+  
+    
+    function botReply(userMessage) {
+      let response = '';
+  
+      if (userMessage.toLowerCase().includes('hello') || userMessage.toLowerCase().includes('hi')) {
+        response = 'Hello! How can Tropapets assist you today?';
+      } else if (userMessage.toLowerCase().includes('services')) {
+        response = 'We offer vet consultations, grooming, boarding, and more! Visit our Services page!';
+      } else if (userMessage.toLowerCase().includes('promo') || userMessage.toLowerCase().includes('promotion')) {
+        response = 'Check out our latest promos for dogs and cats! Visit the Promotions section!';
+      } else if (userMessage.toLowerCase().includes('contact')) {
+        response = 'You can contact us through the Contact Us page or send us a message on Facebook!';
+      } else if (userMessage.toLowerCase().includes('hours') || userMessage.toLowerCase().includes('open')) {
+        response = 'We are open daily from 9:00 AM to 7:00 PM!';
+      } else {
+        response = 'Sorry, I didn’t quite understand. Try typing "services", "promo", "contact", or "hours".';
+      }
+  
+      setTimeout(() => {
+        displayMessage('Tropapets Bot: ' + response, 'bot');
+      }, 600);
+    }
+  </script>
+</body>
+</html>

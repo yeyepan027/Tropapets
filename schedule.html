@@ -1,0 +1,235 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title>Pet Boarding Schedule | Tropapets</title>
+  <style>
+    body {
+      font-family: Arial, sans-serif;
+      background-color: #fffaf4;
+      padding: 20px;
+      color: #333;
+    }
+
+    .back-buttons {
+      display: flex;
+      justify-content: center;
+      gap: 20px;
+      margin-bottom: 30px;
+    }
+
+    .back-buttons a {
+      padding: 10px 20px;
+      background-color: #fa8a27;
+      color: white;
+      border-radius: 20px;
+      text-decoration: none;
+      font-weight: bold;
+      transition: background-color 0.3s ease;
+    }
+
+    .back-buttons a:hover {
+      background-color: #d96e1d;
+    }
+
+    h1 {
+      text-align: center;
+      color: #fa8a27;
+    }
+
+    .calendar-container {
+      text-align: center;
+      margin: 30px 0;
+    }
+
+    input[type="date"] {
+      padding: 10px;
+      font-size: 16px;
+      border-radius: 10px;
+      border: 1px solid #ccc;
+    }
+
+    .availability-table {
+      display: none;
+      width: 80%;
+      margin: 30px auto;
+      border-collapse: collapse;
+    }
+
+    th, td {
+      border: 1px solid #ccc;
+      padding: 15px;
+      text-align: center;
+    }
+
+    th {
+      background-color: #fa8a27;
+      color: white;
+    }
+
+    tr:nth-child(even) {
+      background-color: #f9f0e7;
+    }
+
+    .back-link-bottom {
+      display: block;
+      width: fit-content;
+      margin: 40px auto;
+      padding: 10px 20px;
+      background-color: #fa8a27;
+      color: white;
+      border-radius: 20px;
+      text-decoration: none;
+      text-align: center;
+    }
+
+    .back-link-bottom:hover {
+      background-color: #d96e1d;
+    }
+  </style>
+</head>
+<body>
+
+  <div class="back-buttons">
+    <a href="index.html">&larr; Back to Home</a>
+    <a href="availability.html">&larr; Back to Availability</a>
+  </div>
+
+  <h1>Check Boarding Availability</h1>
+
+  <div class="calendar-container">
+    <label for="date-picker">Select a Date:</label><br><br>
+    <input type="date" id="date-picker" />
+  </div>
+
+  <table class="availability-table" id="availability-table">
+    <thead>
+      <tr>
+        <th>Room Type</th>
+        <th>Availability</th>
+      </tr>
+    </thead>
+    <tbody>
+      <tr>
+        <td>Small Pet Room</td>
+        <td id="small-status">-</td>
+      </tr>
+      <tr>
+        <td>Medium Pet Room</td>
+        <td id="medium-status">-</td>
+      </tr>
+      <tr>
+        <td>Large Pet Suite</td>
+        <td id="large-status">-</td>
+      </tr>
+    </tbody>
+  </table>
+
+  <a class="back-link-bottom" href="availability.html">&larr; Back to Availability</a>
+
+  <script>
+    const availabilityData = {
+      "2025-04-22": { small: "Available", medium: "Full", large: "Available" },
+      "2025-04-23": { small: "Full", medium: "Available", large: "Available" },
+      "2025-04-24": { small: "Available", medium: "Available", large: "Full" }
+    };
+
+    document.getElementById("date-picker").addEventListener("change", function () {
+      const selectedDate = this.value;
+      const data = availabilityData[selectedDate];
+      const table = document.getElementById("availability-table");
+
+      if (data) {
+        document.getElementById("small-status").textContent = data.small;
+        document.getElementById("medium-status").textContent = data.medium;
+        document.getElementById("large-status").textContent = data.large;
+        table.style.display = "table";
+      } else {
+        document.getElementById("small-status").textContent = "No data";
+        document.getElementById("medium-status").textContent = "No data";
+        document.getElementById("large-status").textContent = "No data";
+        table.style.display = "table";
+      }
+    });
+  </script>
+<div id="chatbot-icon" style="position: fixed; bottom: 20px; right: 20px; background-color: #fa8a27; color: white; padding: 15px; border-radius: 50%; cursor: pointer; box-shadow: 0 4px 8px rgba(0,0,0,0.3); z-index: 1000;">
+  💬
+</div>
+
+
+<div id="chatbot-window" style="display: none; position: fixed; bottom: 80px; right: 20px; width: 300px; height: 400px; background-color: white; border: 2px solid #fa8a27; border-radius: 20px; box-shadow: 0 4px 12px rgba(0,0,0,0.3); overflow: hidden; font-family: 'Poppins', sans-serif; z-index: 1000;">
+  <div style="background-color: #fa8a27; color: white; padding: 10px; text-align: center; font-weight: bold;">
+    Tropapets Assistance
+  </div>
+  <div id="chat-messages" style="padding: 10px; height: 300px; overflow-y: auto; font-size: 14px;"></div>
+  <div style="display: flex; border-top: 1px solid #ccc;">
+    <input id="user-input" type="text" placeholder="Type a message..." style="flex: 1; border: none; padding: 10px; font-size: 14px;">
+    <button id="send-btn" style="background-color: #fa8a27; border: none; color: white; padding: 10px 15px; cursor: pointer;">Send</button>
+  </div>
+</div>
+
+<script>
+  const chatbotIcon = document.getElementById('chatbot-icon');
+  const chatbotWindow = document.getElementById('chatbot-window');
+  const sendBtn = document.getElementById('send-btn');
+  const userInput = document.getElementById('user-input');
+  const chatMessages = document.getElementById('chat-messages');
+
+  
+  chatbotIcon.addEventListener('click', () => {
+    chatbotWindow.style.display = chatbotWindow.style.display === 'none' ? 'block' : 'none';
+  });
+
+ 
+  sendBtn.addEventListener('click', sendMessage);
+  userInput.addEventListener('keypress', function (e) {
+    if (e.key === 'Enter') {
+      sendMessage();
+    }
+  });
+
+  function sendMessage() {
+    const message = userInput.value.trim();
+    if (message) {
+      displayMessage('You: ' + message, 'user');
+      botReply(message);
+      userInput.value = '';
+    }
+  }
+
+
+  function displayMessage(message, sender) {
+    const msgDiv = document.createElement('div');
+    msgDiv.textContent = message;
+    msgDiv.style.margin = '5px 0';
+    msgDiv.style.color = sender === 'bot' ? '#fa8a27' : '#333';
+    chatMessages.appendChild(msgDiv);
+    chatMessages.scrollTop = chatMessages.scrollHeight;
+  }
+
+  
+  function botReply(userMessage) {
+    let response = '';
+
+    if (userMessage.toLowerCase().includes('hello') || userMessage.toLowerCase().includes('hi')) {
+      response = 'Hello! How can Tropapets assist you today?';
+    } else if (userMessage.toLowerCase().includes('services')) {
+      response = 'We offer vet consultations, grooming, boarding, and more! Visit our Services page!';
+    } else if (userMessage.toLowerCase().includes('promo') || userMessage.toLowerCase().includes('promotion')) {
+      response = 'Check out our latest promos for dogs and cats! Visit the Promotions section!';
+    } else if (userMessage.toLowerCase().includes('contact')) {
+      response = 'You can contact us through the Contact Us page or send us a message on Facebook!';
+    } else if (userMessage.toLowerCase().includes('hours') || userMessage.toLowerCase().includes('open')) {
+      response = 'We are open daily from 9:00 AM to 7:00 PM!';
+    } else {
+      response = 'Sorry, I didn’t quite understand. Try typing "services", "promo", "contact", or "hours".';
+    }
+
+    setTimeout(() => {
+      displayMessage('Tropapets Bot: ' + response, 'bot');
+    }, 600);
+  }
+</script>
+</body>
+</html>

@@ -1,0 +1,208 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title>Pet Care Advice - Tropapets</title>
+  <link rel="stylesheet" href="css/style.css" />
+  <script src="https://kit.fontawesome.com/a076d05399.js" crossorigin="anonymous"></script>
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css">
+  <style>
+    body {
+      font-family: 'Segoe UI', sans-serif;
+      background-color: #fefefe;
+      margin: 0;
+      padding: 0;
+    }
+
+    .container {
+      max-width: 900px;
+      margin: 40px auto;
+      padding: 30px;
+      background-color: #f8f8f8;
+      border-radius: 12px;
+      box-shadow: 0 2px 8px rgba(0,0,0,0.1);
+    }
+
+    h2 {
+      text-align: center;
+      color: #fa8a27;
+    }
+
+    h3 {
+      color: black;
+      margin-top: 25px;
+    }
+
+    p {
+      color: black;
+      line-height: 1.6;
+    }
+
+    ul {
+      margin-left: 20px;
+      color: black;
+    }
+
+    .nav-buttons {
+      text-align: center;
+      margin: 20px;
+    }
+
+    .nav-buttons button {
+      background-color: #21c9f8;
+      color: white;
+      border: none;
+      padding: 10px 20px;
+      margin: 5px;
+      border-radius: 8px;
+      cursor: pointer;
+      font-size: 16px;
+    }
+
+    .nav-buttons button:hover {
+      background-color: #fa8a27;
+    }
+
+    footer {
+      text-align: center;
+      padding: 15px;
+      background-color: #fa8a27;
+      color: #fff;
+      margin-top: 40px;
+    }
+  </style>
+</head>
+<body>
+
+  <header>
+    <div class="logo" style="padding: 15px; font-size: 24px;">Tropapets</div>
+    </div>
+  </header>
+  <div class="nav-buttons">
+    <a href="index.html"><button><i class="fas fa-home"></i> Back to Home</button></a>
+  </div>
+
+  <div class="container">
+    <h2>Pet Care Advice</h2>
+
+    <h3>General Tips for All Pets</h3>
+    <ul>
+      <li>Ensure fresh water is always available.</li>
+      <li>Feed your pets a balanced, age-appropriate diet.</li>
+      <li>Give regular exercise and playtime.</li>
+      <li>Provide love, attention, and social interaction daily.</li>
+      <li>Visit the vet for regular check-ups and vaccinations.</li>
+    </ul>
+
+    <h3>Dog Care Basics</h3>
+    <ul>
+      <li>Walk your dog at least once a day for physical and mental stimulation.</li>
+      <li>Groom regularly – brush fur, trim nails, clean ears.</li>
+      <li>Use positive reinforcement for training.</li>
+      <li>Make sure your dog has a secure, comfortable place to rest.</li>
+      <li>Watch for signs of illness like changes in appetite, behavior, or energy level.</li>
+    </ul>
+
+    <h3>Cat Care Basics</h3>
+    <ul>
+      <li>Keep the litter box clean and accessible at all times.</li>
+      <li>Give cats a safe space for hiding and resting.</li>
+      <li>Provide scratching posts to maintain healthy claws and reduce furniture damage.</li>
+      <li>Engage them with toys for mental stimulation.</li>
+      <li>Spay or neuter your cats to prevent overpopulation and health risks.</li>
+    </ul>
+
+    <h3>When to See a Vet</h3>
+    <p>Contact your veterinarian if your pet:</p>
+    <ul>
+      <li>Refuses food for more than 24 hours</li>
+      <li>Vomits or has diarrhea for over a day</li>
+      <li>Has difficulty breathing or walking</li>
+      <li>Shows signs of pain or lethargy</li>
+    </ul>
+  </div>
+
+  <footer>
+    © 2025 Tropapets. All rights reserved.
+  </footer>
+  <div id="chatbot-icon" style="position: fixed; bottom: 20px; right: 20px; background-color: #fa8a27; color: white; padding: 15px; border-radius: 50%; cursor: pointer; box-shadow: 0 4px 8px rgba(0,0,0,0.3); z-index: 1000;">
+    💬
+  </div>
+  
+  
+  <div id="chatbot-window" style="display: none; position: fixed; bottom: 80px; right: 20px; width: 300px; height: 400px; background-color: white; border: 2px solid #fa8a27; border-radius: 20px; box-shadow: 0 4px 12px rgba(0,0,0,0.3); overflow: hidden; font-family: 'Poppins', sans-serif; z-index: 1000;">
+    <div style="background-color: #fa8a27; color: white; padding: 10px; text-align: center; font-weight: bold;">
+      Tropapets Assistance
+    </div>
+    <div id="chat-messages" style="padding: 10px; height: 300px; overflow-y: auto; font-size: 14px;"></div>
+    <div style="display: flex; border-top: 1px solid #ccc;">
+      <input id="user-input" type="text" placeholder="Type a message..." style="flex: 1; border: none; padding: 10px; font-size: 14px;">
+      <button id="send-btn" style="background-color: #fa8a27; border: none; color: white; padding: 10px 15px; cursor: pointer;">Send</button>
+    </div>
+  </div>
+  
+  <script>
+    const chatbotIcon = document.getElementById('chatbot-icon');
+    const chatbotWindow = document.getElementById('chatbot-window');
+    const sendBtn = document.getElementById('send-btn');
+    const userInput = document.getElementById('user-input');
+    const chatMessages = document.getElementById('chat-messages');
+  
+    
+    chatbotIcon.addEventListener('click', () => {
+      chatbotWindow.style.display = chatbotWindow.style.display === 'none' ? 'block' : 'none';
+    });
+  
+   
+    sendBtn.addEventListener('click', sendMessage);
+    userInput.addEventListener('keypress', function (e) {
+      if (e.key === 'Enter') {
+        sendMessage();
+      }
+    });
+  
+    function sendMessage() {
+      const message = userInput.value.trim();
+      if (message) {
+        displayMessage('You: ' + message, 'user');
+        botReply(message);
+        userInput.value = '';
+      }
+    }
+  
+  
+    function displayMessage(message, sender) {
+      const msgDiv = document.createElement('div');
+      msgDiv.textContent = message;
+      msgDiv.style.margin = '5px 0';
+      msgDiv.style.color = sender === 'bot' ? '#fa8a27' : '#333';
+      chatMessages.appendChild(msgDiv);
+      chatMessages.scrollTop = chatMessages.scrollHeight;
+    }
+  
+    
+    function botReply(userMessage) {
+      let response = '';
+  
+      if (userMessage.toLowerCase().includes('hello') || userMessage.toLowerCase().includes('hi')) {
+        response = 'Hello! How can Tropapets assist you today?';
+      } else if (userMessage.toLowerCase().includes('services')) {
+        response = 'We offer vet consultations, grooming, boarding, and more! Visit our Services page!';
+      } else if (userMessage.toLowerCase().includes('promo') || userMessage.toLowerCase().includes('promotion')) {
+        response = 'Check out our latest promos for dogs and cats! Visit the Promotions section!';
+      } else if (userMessage.toLowerCase().includes('contact')) {
+        response = 'You can contact us through the Contact Us page or send us a message on Facebook!';
+      } else if (userMessage.toLowerCase().includes('hours') || userMessage.toLowerCase().includes('open')) {
+        response = 'We are open daily from 9:00 AM to 7:00 PM!';
+      } else {
+        response = 'Sorry, I didn’t quite understand. Try typing "services", "promo", "contact", or "hours".';
+      }
+  
+      setTimeout(() => {
+        displayMessage('Tropapets Bot: ' + response, 'bot');
+      }, 600);
+    }
+  </script>
+</body>
+</html>

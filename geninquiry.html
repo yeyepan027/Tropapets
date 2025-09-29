@@ -1,0 +1,206 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>General Inquiry - Tropapets</title>
+  <link rel="stylesheet" href="css/style.css" />
+  <script src="https://kit.fontawesome.com/a076d05399.js" crossorigin="anonymous"></script>
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css">
+  <style>
+    .inquiry-container {
+      padding: 40px;
+      max-width: 800px;
+      margin: 0 auto;
+      background-color: #f8f8f8;
+      border-radius: 12px;
+      box-shadow: 0 2px 8px rgba(0, 0, 0, 0.1);
+    }
+
+    .inquiry-container h2 {
+      text-align: center;
+      color: black;
+    }
+
+    .inquiry-container p {
+      font-size: 16px;
+      color: black;
+      line-height: 1.6;
+    }
+
+    .inquiry-container input,
+    .inquiry-container textarea {
+      width: 100%;
+      padding: 10px;
+      margin-top: 10px;
+      margin-bottom: 20px;
+      border-radius: 8px;
+      border: 1px solid #ccc;
+      font-size: 16px;
+    }
+
+    .inquiry-container button {
+      background-color: #21c9f8;
+      color: white;
+      border: none;
+      padding: 12px 20px;
+      border-radius: 8px;
+      font-size: 16px;
+      cursor: pointer;
+      transition: background-color 0.3s ease;
+      margin-top: 20px;
+    }
+
+    .inquiry-container button:hover {
+      background-color: #fa8a27;
+    }
+
+    .nav-buttons {
+      text-align: center;
+      margin: 20px 0;
+    }
+
+    .nav-buttons button {
+      background-color: #21c9f8;
+      color: white;
+      border: none;
+      padding: 10px 20px;
+      margin: 5px;
+      border-radius: 8px;
+      cursor: pointer;
+      font-size: 16px;
+    }
+
+    .nav-buttons button:hover {
+      background-color: #fa8a27;
+    }
+
+    footer {
+      background-color: #fa8a27;
+      color: white;
+      text-align: center;
+      padding: 15px;
+    }
+  </style>
+</head>
+<body>
+
+  <header>
+    <div class="logo" style="padding: 15px; font-size: 24px;">Tropapets</div>
+    </div>
+  </header>
+
+  <div class="nav-buttons">
+    <a href="index.html"><button><i class="fas fa-home"></i> Back to Home</button></a>
+  </div>
+
+  <div class="inquiry-container">
+    <h2>General Inquiry</h2>
+    <p>
+      Thank you for reaching out to Tropapets! If you have any questions regarding our services, products, or anything else, feel free to ask below. We are here to assist you with any inquiries you may have.
+    </p>
+
+    <form action="submit_inquiry.php" method="POST" onsubmit="return showInquiryAlert()">
+      <label for="name">Your Name</label>
+      <input type="text" name="name" id="name" placeholder="Your Name" required />
+
+      <label for="email">Your Email</label>
+      <input type="email" name="email" id="email" placeholder="Your Email" required />
+
+      <label for="inquiry">Your Inquiry</label>
+      <textarea name="inquiry" id="inquiry" placeholder="Describe your inquiry..." rows="5" required></textarea>
+
+      <button type="submit">Submit Inquiry</button>
+    </form>
+  </div>
+
+  <footer>
+    <p>© 2025 Tropapets. All rights reserved.</p>
+  </footer>
+
+  <script>
+    function showInquiryAlert() {
+      alert("Thank you for your inquiry! We'll get back to you shortly.");
+      return true;
+    }
+  </script>
+<div id="chatbot-icon" style="position: fixed; bottom: 20px; right: 20px; background-color: #fa8a27; color: white; padding: 15px; border-radius: 50%; cursor: pointer; box-shadow: 0 4px 8px rgba(0,0,0,0.3); z-index: 1000;">
+  💬
+</div>
+
+
+<div id="chatbot-window" style="display: none; position: fixed; bottom: 80px; right: 20px; width: 300px; height: 400px; background-color: white; border: 2px solid #fa8a27; border-radius: 20px; box-shadow: 0 4px 12px rgba(0,0,0,0.3); overflow: hidden; font-family: 'Poppins', sans-serif; z-index: 1000;">
+  <div style="background-color: #fa8a27; color: white; padding: 10px; text-align: center; font-weight: bold;">
+    Tropapets Assistance
+  </div>
+  <div id="chat-messages" style="padding: 10px; height: 300px; overflow-y: auto; font-size: 14px;"></div>
+  <div style="display: flex; border-top: 1px solid #ccc;">
+    <input id="user-input" type="text" placeholder="Type a message..." style="flex: 1; border: none; padding: 10px; font-size: 14px;">
+    <button id="send-btn" style="background-color: #fa8a27; border: none; color: white; padding: 10px 15px; cursor: pointer;">Send</button>
+  </div>
+</div>
+
+<script>
+  const chatbotIcon = document.getElementById('chatbot-icon');
+  const chatbotWindow = document.getElementById('chatbot-window');
+  const sendBtn = document.getElementById('send-btn');
+  const userInput = document.getElementById('user-input');
+  const chatMessages = document.getElementById('chat-messages');
+
+  
+  chatbotIcon.addEventListener('click', () => {
+    chatbotWindow.style.display = chatbotWindow.style.display === 'none' ? 'block' : 'none';
+  });
+
+ 
+  sendBtn.addEventListener('click', sendMessage);
+  userInput.addEventListener('keypress', function (e) {
+    if (e.key === 'Enter') {
+      sendMessage();
+    }
+  });
+
+  function sendMessage() {
+    const message = userInput.value.trim();
+    if (message) {
+      displayMessage('You: ' + message, 'user');
+      botReply(message);
+      userInput.value = '';
+    }
+  }
+
+
+  function displayMessage(message, sender) {
+    const msgDiv = document.createElement('div');
+    msgDiv.textContent = message;
+    msgDiv.style.margin = '5px 0';
+    msgDiv.style.color = sender === 'bot' ? '#fa8a27' : '#333';
+    chatMessages.appendChild(msgDiv);
+    chatMessages.scrollTop = chatMessages.scrollHeight;
+  }
+
+  
+  function botReply(userMessage) {
+    let response = '';
+
+    if (userMessage.toLowerCase().includes('hello') || userMessage.toLowerCase().includes('hi')) {
+      response = 'Hello! How can Tropapets assist you today?';
+    } else if (userMessage.toLowerCase().includes('services')) {
+      response = 'We offer vet consultations, grooming, boarding, and more! Visit our Services page!';
+    } else if (userMessage.toLowerCase().includes('promo') || userMessage.toLowerCase().includes('promotion')) {
+      response = 'Check out our latest promos for dogs and cats! Visit the Promotions section!';
+    } else if (userMessage.toLowerCase().includes('contact')) {
+      response = 'You can contact us through the Contact Us page or send us a message on Facebook!';
+    } else if (userMessage.toLowerCase().includes('hours') || userMessage.toLowerCase().includes('open')) {
+      response = 'We are open daily from 9:00 AM to 7:00 PM!';
+    } else {
+      response = 'Sorry, I didn’t quite understand. Try typing "services", "promo", "contact", or "hours".';
+    }
+
+    setTimeout(() => {
+      displayMessage('Tropapets Bot: ' + response, 'bot');
+    }, 600);
+  }
+</script>
+</body>
+</html>

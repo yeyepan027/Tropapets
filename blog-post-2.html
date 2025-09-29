@@ -1,0 +1,188 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title>Why Grooming is More Than Just Looks - Tropapets</title>
+  <link rel="stylesheet" href="css/style.css" />
+  <script src="https://kit.fontawesome.com/a076d05399.js" crossorigin="anonymous"></script>
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css">
+  <style>
+    body {
+      margin: 0;
+      font-family: Arial, sans-serif;
+      background-color: #f9f9f9;
+    }
+
+    header {
+      background-color: #ff914d;
+      padding: 15px 40px;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+    }
+
+    .logo {
+      font-size: 24px;
+      font-weight: bold;
+      color: #fff;
+    }
+
+    .nav-buttons button {
+      background-color: #ff8c00;
+      color: white;
+      border: none;
+      padding: 10px 20px;
+      margin: 5px;
+      border-radius: 8px;
+      cursor: pointer;
+      font-size: 16px;
+    }
+    
+    .nav-buttons button:hover {
+      background-color: #21c9f8;
+    }
+
+    .content {
+      max-width: 900px;
+      margin: 40px auto;
+      background-color: #fff;
+      padding: 30px;
+      border-radius: 12px;
+      box-shadow: 0 2px 10px rgba(0,0,0,0.1);
+    }
+
+    .content h2 {
+      color: #333;
+    }
+
+    .content img {
+      max-width: 100%;
+      border-radius: 10px;
+      margin: 20px 0;
+    }
+
+    .content p {
+      color: #555;
+      line-height: 1.6;
+    }
+
+    footer {
+      text-align: center;
+      background-color: #fb8632;
+      color: white;
+      padding: 10px 0;
+      margin-top: 40px;
+    }
+  </style>
+</head>
+<body>
+
+  <header>
+    <div class="logo">Tropapets</div>
+    <div class="nav-buttons">
+      <button onclick="history.back()"><i class="fas fa-arrow-left"></i> Back</button>
+    </div>
+  </header>
+
+  <div class="content">
+    <h2>Why Grooming is More Than Just Looks?</h2>
+    <img src="image/blog2.jpg" alt="Grooming Benefits for Pets">
+    <p>
+      Grooming is often mistaken as something purely cosmetic—but it’s actually essential to your pet’s health and comfort! Whether it’s brushing their fur, trimming nails, or cleaning their ears, grooming plays a huge role in preventing illness and discomfort.
+    </p>
+    <p>
+      Regular grooming helps prevent matting in fur, which can lead to skin infections. It also lets you spot issues like fleas, ticks, dry skin, or lumps early. Trimming nails can prevent pain while walking, and ear cleaning helps avoid infections.
+    </p>
+    <p>
+      More than that, grooming strengthens the bond between you and your pet. It teaches your furry friend that being handled is safe and comforting, especially when it becomes a routine.
+    </p>
+    <p>
+      At Tropapets, we offer grooming services that are both gentle and thorough—because your pet deserves to feel good, not just look good!
+    </p>
+  </div>
+
+  <footer>
+    <p>© 2025 Tropapets. All rights reserved.</p>
+  </footer>
+
+  <div id="chatbot-icon" style="position: fixed; bottom: 20px; right: 20px; background-color: #fa8a27; color: white; padding: 15px; border-radius: 50%; cursor: pointer; box-shadow: 0 4px 8px rgba(0,0,0,0.3); z-index: 1000;">
+    💬
+  </div>
+  
+  
+  <div id="chatbot-window" style="display: none; position: fixed; bottom: 80px; right: 20px; width: 300px; height: 400px; background-color: white; border: 2px solid #fa8a27; border-radius: 20px; box-shadow: 0 4px 12px rgba(0,0,0,0.3); overflow: hidden; font-family: 'Poppins', sans-serif; z-index: 1000;">
+    <div style="background-color: #fa8a27; color: white; padding: 10px; text-align: center; font-weight: bold;">
+      Tropapets Assistance
+    </div>
+    <div id="chat-messages" style="padding: 10px; height: 300px; overflow-y: auto; font-size: 14px;"></div>
+    <div style="display: flex; border-top: 1px solid #ccc;">
+      <input id="user-input" type="text" placeholder="Type a message..." style="flex: 1; border: none; padding: 10px; font-size: 14px;">
+      <button id="send-btn" style="background-color: #fa8a27; border: none; color: white; padding: 10px 15px; cursor: pointer;">Send</button>
+    </div>
+  </div>
+  
+  <script>
+    const chatbotIcon = document.getElementById('chatbot-icon');
+    const chatbotWindow = document.getElementById('chatbot-window');
+    const sendBtn = document.getElementById('send-btn');
+    const userInput = document.getElementById('user-input');
+    const chatMessages = document.getElementById('chat-messages');
+  
+    
+    chatbotIcon.addEventListener('click', () => {
+      chatbotWindow.style.display = chatbotWindow.style.display === 'none' ? 'block' : 'none';
+    });
+  
+   
+    sendBtn.addEventListener('click', sendMessage);
+    userInput.addEventListener('keypress', function (e) {
+      if (e.key === 'Enter') {
+        sendMessage();
+      }
+    });
+  
+    function sendMessage() {
+      const message = userInput.value.trim();
+      if (message) {
+        displayMessage('You: ' + message, 'user');
+        botReply(message);
+        userInput.value = '';
+      }
+    }
+  
+  
+    function displayMessage(message, sender) {
+      const msgDiv = document.createElement('div');
+      msgDiv.textContent = message;
+      msgDiv.style.margin = '5px 0';
+      msgDiv.style.color = sender === 'bot' ? '#fa8a27' : '#333';
+      chatMessages.appendChild(msgDiv);
+      chatMessages.scrollTop = chatMessages.scrollHeight;
+    }
+  
+    
+    function botReply(userMessage) {
+      let response = '';
+  
+      if (userMessage.toLowerCase().includes('hello') || userMessage.toLowerCase().includes('hi')) {
+        response = 'Hello! How can Tropapets assist you today?';
+      } else if (userMessage.toLowerCase().includes('services')) {
+        response = 'We offer vet consultations, grooming, boarding, and more! Visit our Services page!';
+      } else if (userMessage.toLowerCase().includes('promo') || userMessage.toLowerCase().includes('promotion')) {
+        response = 'Check out our latest promos for dogs and cats! Visit the Promotions section!';
+      } else if (userMessage.toLowerCase().includes('contact')) {
+        response = 'You can contact us through the Contact Us page or send us a message on Facebook!';
+      } else if (userMessage.toLowerCase().includes('hours') || userMessage.toLowerCase().includes('open')) {
+        response = 'We are open daily from 9:00 AM to 7:00 PM!';
+      } else {
+        response = 'Sorry, I didn’t quite understand. Try typing "services", "promo", "contact", or "hours".';
+      }
+  
+      setTimeout(() => {
+        displayMessage('Tropapets Bot: ' + response, 'bot');
+      }, 600);
+    }
+  </script>
+</body>
+</html>

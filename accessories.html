@@ -1,0 +1,269 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Pet Accessories | Tropapets</title>
+  <link rel="stylesheet" href="css/style.css" />
+  <style>
+    body {
+      font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+      margin: 0;
+      padding: 0;
+      background-color: #fffaf4;
+    }
+
+    .page-header {
+      background-color:#fa8a27;
+      padding: 10px 20px;
+      text-align: center;
+      color: white;
+    }
+
+    .page-header h1 {
+      font-size: 30px;
+      margin-bottom: 10px;
+    }
+
+    .page-header p {
+      font-size: 18px;
+      margin: 0;
+    }
+
+    .back-home-btn {
+      display: inline-block;
+      margin: 20px auto;
+      padding: 10px 25px;
+      background-color:#21c9f8;
+      color: white;
+      border-radius: 25px;
+      font-weight: bold;
+      font-size: 16px;
+      text-decoration: none;
+      transition: background-color 0.3s ease;
+    }
+
+    .back-home-btn:hover {
+      background-color:#fa8a27;
+    }
+
+    .back-home-wrapper {
+      text-align: center;
+    }
+
+    .accessories-section {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+      gap: 30px;
+      padding: 40px;
+      max-width: 1200px;
+      margin: auto;
+    }
+
+    .accessory-item {
+      background-color:#21c9f8;
+      border-radius: 12px;
+      box-shadow: 0 4px 10px rgba(0,0,0,0.08);
+      padding: 20px;
+      text-align: center;
+      transition: transform 0.3s ease;
+    }
+
+    .accessory-item:hover {
+    background-color: #fa8a27;
+    }
+
+    .accessory-item img {
+      width: 100%;
+      height: 200px;
+      object-fit: cover;
+      border-radius: 10px;
+      margin-bottom: 15px;
+    }
+
+    .accessory-item h2 {
+      font-size: 20px;
+      margin-bottom: 10px;
+      color: black;
+    }
+
+    .accessory-item p {
+      font-size: 16px;
+      color: black;
+    }
+
+    .accessory-item strong {
+      display: block;
+      margin-top: 10px;
+      font-size: 18px;
+      color: black;
+    }
+
+    .book-now-btn {
+      display: inline-block;
+      padding: 10px 25px;
+      background-color:#ffb347;
+      color: white;
+      border-radius: 25px;
+      font-weight: bold;
+      font-size: 16px;
+      text-decoration: none;
+      margin-top: 20px;
+      transition: background-color 0.3s ease;
+    }
+
+    .book-now-btn:hover {
+      background-color:#ffb347;
+    }
+
+    footer {
+      text-align: center;
+      padding: 20px;
+      background-color:#fa8a27;
+      color: white;
+      margin-top: 40px;
+    }
+  </style>
+  <script>
+    function bookNowAlert() {
+      alert("Thank you for your interest in booking! Please contact us directly for more details.");
+    }
+  </script>
+</head>
+<body>
+
+  <header class="page-header">
+    <h1>Pet Accessories</h1>
+    <p>Find stylish and comfy accessories for your furry friends!</p>
+  </header>
+
+  <div class="back-home-wrapper">
+    <a href="index.html" class="back-home-btn">← Back to Home</a>
+  </div>
+
+  <section class="accessories-section">
+    <div class="accessory-item">
+      <img src="image/accessoriesdogleash.jpg" alt="Dog Leash">
+      <h2>Durable Dog Leash</h2>
+      <p>Strong and comfy leash for daily walks</p>
+      <strong>₱299.00</strong>
+      <a href="javascript:void(0)" class="book-now-btn" onclick="bookNowAlert()">Book Now</a>
+    </div>
+
+    <div class="accessory-item">
+      <img src="image/accessoriespetcollar.jpg" alt="Pet Collar">
+      <h2>Adjustable Pet Collar</h2>
+      <p>Safe and stylish collar for your pets</p>
+      <strong>₱199.00</strong>
+      <a href="javascript:void(0)" class="book-now-btn" onclick="bookNowAlert()">Book Now</a>
+    </div>
+
+    <div class="accessory-item">
+      <img src="image/accessoriespetbed.jpg" alt="Pet Bed">
+      <h2>Comfy Pet Bed</h2>
+      <p>Soft and cozy bed for restful sleep</p>
+      <strong>₱799.00</strong>
+      <a href="javascript:void(0)" class="book-now-btn" onclick="bookNowAlert()">Book Now</a>
+    </div>
+
+    <div class="accessory-item">
+      <img src="image/backpack.jpg" alt="Pet Carrier Backpack">
+      <h2>Pet Carrier Backpack</h2>
+      <p>Take your pets anywhere in comfort</p>
+      <strong>₱1,099.00</strong>
+      <a href="javascript:void(0)" class="book-now-btn" onclick="bookNowAlert()">Book Now</a>
+    </div>
+
+    <div class="accessory-item">
+      <img src="image/accessoriestoybasket.jpg" alt="Toy Storage Basket">
+      <h2>Toy Storage Basket</h2>
+      <p>Keep pet toys organized in style</p>
+      <strong>₱249.00</strong>
+      <a href="javascript:void(0)" class="book-now-btn" onclick="bookNowAlert()">Book Now</a>
+    </div>
+  </section>
+
+  <footer>
+    <p>© 2025 Tropapets. All rights reserved.</p>
+  </footer>
+
+  <div id="chatbot-icon" style="position: fixed; bottom: 20px; right: 20px; background-color: #fa8a27; color: white; padding: 15px; border-radius: 50%; cursor: pointer; box-shadow: 0 4px 8px rgba(0,0,0,0.3); z-index: 1000;">
+    💬
+  </div>
+  
+  
+  <div id="chatbot-window" style="display: none; position: fixed; bottom: 80px; right: 20px; width: 300px; height: 400px; background-color: white; border: 2px solid #fa8a27; border-radius: 20px; box-shadow: 0 4px 12px rgba(0,0,0,0.3); overflow: hidden; font-family: 'Poppins', sans-serif; z-index: 1000;">
+    <div style="background-color: #fa8a27; color: white; padding: 10px; text-align: center; font-weight: bold;">
+      Tropapets Assistance
+    </div>
+    <div id="chat-messages" style="padding: 10px; height: 300px; overflow-y: auto; font-size: 14px;"></div>
+    <div style="display: flex; border-top: 1px solid #ccc;">
+      <input id="user-input" type="text" placeholder="Type a message..." style="flex: 1; border: none; padding: 10px; font-size: 14px;">
+      <button id="send-btn" style="background-color: #fa8a27; border: none; color: white; padding: 10px 15px; cursor: pointer;">Send</button>
+    </div>
+  </div>
+  
+  <script>
+    const chatbotIcon = document.getElementById('chatbot-icon');
+    const chatbotWindow = document.getElementById('chatbot-window');
+    const sendBtn = document.getElementById('send-btn');
+    const userInput = document.getElementById('user-input');
+    const chatMessages = document.getElementById('chat-messages');
+  
+    
+    chatbotIcon.addEventListener('click', () => {
+      chatbotWindow.style.display = chatbotWindow.style.display === 'none' ? 'block' : 'none';
+    });
+  
+   
+    sendBtn.addEventListener('click', sendMessage);
+    userInput.addEventListener('keypress', function (e) {
+      if (e.key === 'Enter') {
+        sendMessage();
+      }
+    });
+  
+    function sendMessage() {
+      const message = userInput.value.trim();
+      if (message) {
+        displayMessage('You: ' + message, 'user');
+        botReply(message);
+        userInput.value = '';
+      }
+    }
+  
+  
+    function displayMessage(message, sender) {
+      const msgDiv = document.createElement('div');
+      msgDiv.textContent = message;
+      msgDiv.style.margin = '5px 0';
+      msgDiv.style.color = sender === 'bot' ? '#fa8a27' : '#333';
+      chatMessages.appendChild(msgDiv);
+      chatMessages.scrollTop = chatMessages.scrollHeight;
+    }
+  
+    
+    function botReply(userMessage) {
+      let response = '';
+  
+      if (userMessage.toLowerCase().includes('hello') || userMessage.toLowerCase().includes('hi')) {
+        response = 'Hello! How can Tropapets assist you today?';
+      } else if (userMessage.toLowerCase().includes('services')) {
+        response = 'We offer vet consultations, grooming, boarding, and more! Visit our Services page!';
+      } else if (userMessage.toLowerCase().includes('promo') || userMessage.toLowerCase().includes('promotion')) {
+        response = 'Check out our latest promos for dogs and cats! Visit the Promotions section!';
+      } else if (userMessage.toLowerCase().includes('contact')) {
+        response = 'You can contact us through the Contact Us page or send us a message on Facebook!';
+      } else if (userMessage.toLowerCase().includes('hours') || userMessage.toLowerCase().includes('open')) {
+        response = 'We are open daily from 9:00 AM to 7:00 PM!';
+      } else {
+        response = 'Sorry, I didn’t quite understand. Try typing "services", "promo", "contact", or "hours".';
+      }
+  
+      setTimeout(() => {
+        displayMessage('Tropapets Bot: ' + response, 'bot');
+      }, 600);
+    }
+  </script>
+</body>
+</html>

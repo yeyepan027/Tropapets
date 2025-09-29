@@ -1,0 +1,214 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Spring Cleaning for Your Pet’s Health | Tropapets</title>
+  <link rel="stylesheet" href="css/style.css">
+  <style>
+    body {
+      font-family: 'Poppins', sans-serif;
+      background-color: #fff8f0;
+      margin: 0;
+      padding: 0;
+    }
+
+    header {
+      background-color: #fa8a27;
+      padding: 20px;
+      text-align: center;
+      color: white;
+    }
+
+    .content {
+      padding: 40px 20px;
+      max-width: 1000px;
+      margin: 0 auto;
+    }
+
+    .content h1 {
+      text-align: center;
+      margin-bottom: 40px;
+      color: #fa8a27;
+    }
+
+    .article {
+      background-color: white;
+      padding: 20px;
+      border-radius: 20px;
+      box-shadow: 0 4px 8px rgba(0,0,0,0.1);
+      transition: transform 0.2s;
+    }
+
+    .article:hover {
+      transform: translateY(-5px);
+    }
+
+    .article h2 {
+      color: #fa8a27;
+      margin-bottom: 10px;
+    }
+
+    .article p {
+      color: #555;
+      font-size: 16px;
+      line-height: 1.6;
+    }
+
+    .article ul {
+      color: #555;
+      font-size: 15px;
+    }
+
+    .article a {
+      display: inline-block;
+      margin-top: 10px;
+      color: #fa8a27;
+      font-weight: bold;
+      text-decoration: none;
+    }
+
+    .article a:hover {
+      text-decoration: underline;
+    }
+
+    footer {
+      text-align: center;
+      padding: 20px;
+      background-color: #fa8a27;
+      color: white;
+      margin-top: 40px;
+    }
+
+    .nav-buttons button {
+      background-color: #fa8a27;
+      color: white;
+      border: none;
+      padding: 10px 20px;
+      margin: 5px;
+      border-radius: 8px;
+      cursor: pointer;
+      font-size: 16px;
+    }
+
+    .nav-buttons button:hover {
+      background-color: #21c9f8;
+    }
+
+  </style>
+</head>
+
+<body>
+
+  <header>
+    <h1>Tropapets Blog</h1>
+    <div class="nav-buttons">
+        <a href="march.html"><button></i> Back to March Archive</button></a>
+    </div>
+  </header>
+
+  <section class="content">
+    <h1>Spring Cleaning for Your Pet’s Health</h1>
+
+    <div class="article">
+      <h2>Why Spring Cleaning is Essential for Your Pet</h2>
+      <p>Spring is the perfect time to refresh your home and give your pet a little extra care. Just like we clean our homes, pets need their own seasonal refresh. Here's how you can ensure your furry friend enjoys a healthy and safe spring season:</p>
+
+      <ul>
+        <li><strong>Clean Your Pet's Bedding:</strong> Wash your pet’s bedding, blankets, and toys regularly to remove dust, dander, and bacteria.</li>
+        <li><strong>Check for Fleas & Ticks:</strong> After winter, fleas and ticks might still be lingering. Give your pet a thorough check and use flea and tick prevention treatments.</li>
+        <li><strong>Groom Your Pet:</strong> Spring is a great time for a grooming session. Make sure to brush out your pet’s coat, especially if your pet sheds a lot.</li>
+        <li><strong>Schedule a Vet Visit:</strong> Schedule a check-up to make sure your pet is healthy and ready for the new season.</li>
+        <li><strong>Clean Your Pet’s Toys and Bowls:</strong> Sanitize toys and food bowls to prevent bacteria build-up, especially if they’ve been sitting unused during colder months.</li>
+      </ul>
+
+      <p>Spring cleaning isn't just for your home—it's also a great opportunity to make sure your pet stays happy and healthy as they enjoy the warmer weather!</p>
+
+      <a href="vetcheckups.html">Read More About Vet Check-ups</a>
+    </div>
+
+  </section>
+
+  <footer>
+    <p>© 2025 Tropapets. All rights reserved.</p>
+  </footer>
+  <div id="chatbot-icon" style="position: fixed; bottom: 20px; right: 20px; background-color: #fa8a27; color: white; padding: 15px; border-radius: 50%; cursor: pointer; box-shadow: 0 4px 8px rgba(0,0,0,0.3); z-index: 1000;">
+    💬
+  </div>
+  
+  
+  <div id="chatbot-window" style="display: none; position: fixed; bottom: 80px; right: 20px; width: 300px; height: 400px; background-color: white; border: 2px solid #fa8a27; border-radius: 20px; box-shadow: 0 4px 12px rgba(0,0,0,0.3); overflow: hidden; font-family: 'Poppins', sans-serif; z-index: 1000;">
+    <div style="background-color: #fa8a27; color: white; padding: 10px; text-align: center; font-weight: bold;">
+      Tropapets Assistance
+    </div>
+    <div id="chat-messages" style="padding: 10px; height: 300px; overflow-y: auto; font-size: 14px;"></div>
+    <div style="display: flex; border-top: 1px solid #ccc;">
+      <input id="user-input" type="text" placeholder="Type a message..." style="flex: 1; border: none; padding: 10px; font-size: 14px;">
+      <button id="send-btn" style="background-color: #fa8a27; border: none; color: white; padding: 10px 15px; cursor: pointer;">Send</button>
+    </div>
+  </div>
+  
+  <script>
+    const chatbotIcon = document.getElementById('chatbot-icon');
+    const chatbotWindow = document.getElementById('chatbot-window');
+    const sendBtn = document.getElementById('send-btn');
+    const userInput = document.getElementById('user-input');
+    const chatMessages = document.getElementById('chat-messages');
+  
+    
+    chatbotIcon.addEventListener('click', () => {
+      chatbotWindow.style.display = chatbotWindow.style.display === 'none' ? 'block' : 'none';
+    });
+  
+   
+    sendBtn.addEventListener('click', sendMessage);
+    userInput.addEventListener('keypress', function (e) {
+      if (e.key === 'Enter') {
+        sendMessage();
+      }
+    });
+  
+    function sendMessage() {
+      const message = userInput.value.trim();
+      if (message) {
+        displayMessage('You: ' + message, 'user');
+        botReply(message);
+        userInput.value = '';
+      }
+    }
+  
+  
+    function displayMessage(message, sender) {
+      const msgDiv = document.createElement('div');
+      msgDiv.textContent = message;
+      msgDiv.style.margin = '5px 0';
+      msgDiv.style.color = sender === 'bot' ? '#fa8a27' : '#333';
+      chatMessages.appendChild(msgDiv);
+      chatMessages.scrollTop = chatMessages.scrollHeight;
+    }
+  
+    
+    function botReply(userMessage) {
+      let response = '';
+  
+      if (userMessage.toLowerCase().includes('hello') || userMessage.toLowerCase().includes('hi')) {
+        response = 'Hello! How can Tropapets assist you today?';
+      } else if (userMessage.toLowerCase().includes('services')) {
+        response = 'We offer vet consultations, grooming, boarding, and more! Visit our Services page!';
+      } else if (userMessage.toLowerCase().includes('promo') || userMessage.toLowerCase().includes('promotion')) {
+        response = 'Check out our latest promos for dogs and cats! Visit the Promotions section!';
+      } else if (userMessage.toLowerCase().includes('contact')) {
+        response = 'You can contact us through the Contact Us page or send us a message on Facebook!';
+      } else if (userMessage.toLowerCase().includes('hours') || userMessage.toLowerCase().includes('open')) {
+        response = 'We are open daily from 9:00 AM to 7:00 PM!';
+      } else {
+        response = 'Sorry, I didn’t quite understand. Try typing "services", "promo", "contact", or "hours".';
+      }
+  
+      setTimeout(() => {
+        displayMessage('Tropapets Bot: ' + response, 'bot');
+      }, 600);
+    }
+  </script>
+</body>
+</html>

@@ -1,0 +1,194 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Why Regular Vet Check-ups are Essential | Tropapets</title>
+  <link rel="stylesheet" href="css/style.css">
+  <style>
+    body {
+      font-family: 'Poppins', sans-serif;
+      background-color: #fff8f0;
+      margin: 0;
+      padding: 0;
+    }
+
+    header {
+      background-color: #fa8a27;
+      padding: 20px;
+      text-align: center;
+      color: white;
+    }
+
+    .blog-content {
+      padding: 40px 20px;
+      max-width: 900px;
+      margin: 0 auto;
+      background-color: white;
+      border-radius: 20px;
+      box-shadow: 0 4px 10px rgba(0,0,0,0.1);
+      margin-top: 30px;
+      margin-bottom: 30px;
+    }
+
+    .blog-content h1 {
+      color: #fa8a27;
+      text-align: center;
+      margin-bottom: 20px;
+    }
+
+    .blog-content img {
+      width: 100%;
+      height: auto;
+      border-radius: 20px;
+      margin: 20px 0;
+    }
+
+    .blog-content p {
+      color: #555;
+      font-size: 16px;
+      line-height: 1.6;
+      margin-bottom: 20px;
+    }
+
+    .back-link {
+      display: block;
+      text-align: center;
+      margin: 20px 0;
+    }
+
+    .back-link a {
+      color: #fa8a27;
+      font-weight: bold;
+      text-decoration: none;
+    }
+
+    .back-link a:hover {
+      text-decoration: underline;
+    }
+
+    footer {
+      background-color: #fa8a27;
+      color: white;
+      text-align: center;
+      padding: 20px;
+    }
+  </style>
+</head>
+
+<body>
+
+  <header>
+    <h1>Why Regular Vet Check-ups are Essential</h1>
+  </header>
+
+  <section class="blog-content">
+    <img src="image/vet-checkup.avif" alt="Vet Check-up for Pets">
+
+    <p>Your pets depend on you for love, care, and health. Regular veterinary check-ups are not just for when your pet is sick — they are essential for keeping them healthy year-round!</p>
+
+    <h2>1. Early Detection of Health Issues</h2>
+    <p>Vets can catch early signs of illnesses like diabetes, heart disease, or arthritis before they become serious. Early treatment often leads to better outcomes and lower costs.</p>
+
+    <h2>2. Vaccinations and Preventive Care</h2>
+    <p>Annual check-ups ensure your pets are updated with vaccinations, parasite prevention (like heartworm, ticks, fleas), and wellness tests that keep them protected all year.</p>
+
+    <h2>3. Dental Health Matters Too!</h2>
+    <p>Oral health is critical for pets. Regular dental checks prevent bad breath, tooth loss, and infections that can spread to other parts of the body.</p>
+
+    <h2>4. Customized Care for Every Life Stage</h2>
+    <p>Puppies, adult pets, and seniors all have different needs. Vets can create a personalized care plan that matches your pet’s age, breed, and lifestyle.</p>
+
+    <h2>5. Building a Relationship with Your Vet</h2>
+    <p>Routine visits help your pet feel more comfortable at the clinic and allow you to build trust with your veterinary team — leading to better, more effective care.</p>
+
+    <p>Make vet check-ups a part of your pet's routine! Visit our <a href="vets.html" style="color:#fa8a27; font-weight:bold;">Meet Our Vets Page</a> to book a consultation at Tropapets today.</p>
+
+    <div class="back-link">
+      <a href="april.html">&larr; Back to April Blog Archive</a>
+    </div>
+  </section>
+
+  <footer>
+    <p>© 2025 Tropapets. All rights reserved.</p>
+  </footer>
+  <div id="chatbot-icon" style="position: fixed; bottom: 20px; right: 20px; background-color: #fa8a27; color: white; padding: 15px; border-radius: 50%; cursor: pointer; box-shadow: 0 4px 8px rgba(0,0,0,0.3); z-index: 1000;">
+    💬
+  </div>
+  
+  
+  <div id="chatbot-window" style="display: none; position: fixed; bottom: 80px; right: 20px; width: 300px; height: 400px; background-color: white; border: 2px solid #fa8a27; border-radius: 20px; box-shadow: 0 4px 12px rgba(0,0,0,0.3); overflow: hidden; font-family: 'Poppins', sans-serif; z-index: 1000;">
+    <div style="background-color: #fa8a27; color: white; padding: 10px; text-align: center; font-weight: bold;">
+      Tropapets Assistance
+    </div>
+    <div id="chat-messages" style="padding: 10px; height: 300px; overflow-y: auto; font-size: 14px;"></div>
+    <div style="display: flex; border-top: 1px solid #ccc;">
+      <input id="user-input" type="text" placeholder="Type a message..." style="flex: 1; border: none; padding: 10px; font-size: 14px;">
+      <button id="send-btn" style="background-color: #fa8a27; border: none; color: white; padding: 10px 15px; cursor: pointer;">Send</button>
+    </div>
+  </div>
+  
+  <script>
+    const chatbotIcon = document.getElementById('chatbot-icon');
+    const chatbotWindow = document.getElementById('chatbot-window');
+    const sendBtn = document.getElementById('send-btn');
+    const userInput = document.getElementById('user-input');
+    const chatMessages = document.getElementById('chat-messages');
+  
+    
+    chatbotIcon.addEventListener('click', () => {
+      chatbotWindow.style.display = chatbotWindow.style.display === 'none' ? 'block' : 'none';
+    });
+  
+   
+    sendBtn.addEventListener('click', sendMessage);
+    userInput.addEventListener('keypress', function (e) {
+      if (e.key === 'Enter') {
+        sendMessage();
+      }
+    });
+  
+    function sendMessage() {
+      const message = userInput.value.trim();
+      if (message) {
+        displayMessage('You: ' + message, 'user');
+        botReply(message);
+        userInput.value = '';
+      }
+    }
+  
+  
+    function displayMessage(message, sender) {
+      const msgDiv = document.createElement('div');
+      msgDiv.textContent = message;
+      msgDiv.style.margin = '5px 0';
+      msgDiv.style.color = sender === 'bot' ? '#fa8a27' : '#333';
+      chatMessages.appendChild(msgDiv);
+      chatMessages.scrollTop = chatMessages.scrollHeight;
+    }
+  
+    
+    function botReply(userMessage) {
+      let response = '';
+  
+      if (userMessage.toLowerCase().includes('hello') || userMessage.toLowerCase().includes('hi')) {
+        response = 'Hello! How can Tropapets assist you today?';
+      } else if (userMessage.toLowerCase().includes('services')) {
+        response = 'We offer vet consultations, grooming, boarding, and more! Visit our Services page!';
+      } else if (userMessage.toLowerCase().includes('promo') || userMessage.toLowerCase().includes('promotion')) {
+        response = 'Check out our latest promos for dogs and cats! Visit the Promotions section!';
+      } else if (userMessage.toLowerCase().includes('contact')) {
+        response = 'You can contact us through the Contact Us page or send us a message on Facebook!';
+      } else if (userMessage.toLowerCase().includes('hours') || userMessage.toLowerCase().includes('open')) {
+        response = 'We are open daily from 9:00 AM to 7:00 PM!';
+      } else {
+        response = 'Sorry, I didn’t quite understand. Try typing "services", "promo", "contact", or "hours".';
+      }
+  
+      setTimeout(() => {
+        displayMessage('Tropapets Bot: ' + response, 'bot');
+      }, 600);
+    }
+  </script>
+</body>
+</html>

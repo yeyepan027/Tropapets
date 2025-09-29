@@ -1,0 +1,284 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Tropapets</title>
+  <link rel="stylesheet" href="css/style.css" />
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/js/all.min.js" crossorigin="anonymous"></script>
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css">
+</head>
+<body>
+
+  <header>
+    <div class="logo"> Tropapets</div>
+    <nav>
+      <ul>
+        <div class="auth-buttons">
+          <a href="signup.html" class="auth-btn">Sign Up</a>
+         <a href="login.html" class="auth-btn">Log In</a>
+     </div>
+
+
+        <div class="dropdown">
+          <button class="dropbtn">Shop</button>
+          <div class="dropdown-content">
+            <a href="petfood.html">Pet Food</a>
+            <a href="accessories.html">Accessories</a>
+            <a href="toys.html">Pet Toys</a>
+            <a href="medicalcare.html">Medical Care</a>
+            <a href="supplements.html">Pet Supplements</a>
+          </div>
+        </div>
+
+        <div class="dropdown">
+          <button class="dropbtn">Pet Grooming</button>
+          <div class="dropdown-content">
+            <a href="book.html">Book an Appointment</a>
+            <a href="services.html">Services Offered</a>
+            <a href="packages.html">Grooming Packages & Rates</a>
+          </div>
+        </div>
+
+        <div class="dropdown">
+          <button class="dropbtn">Vet</button>
+          <div class="dropdown-content">
+            <a href="Vets.html">Meet Our Vets</a>
+          </div>
+        </div>
+
+        <div class="dropdown">
+          <button class="dropbtn">Pet Boarding</button>
+          <div class="dropdown-content">
+            <a href="availability.html">Check Availability</a>
+            <a href="boardingpackages.html">Boarding Packages & Rates </a>
+            <a href="bring.html">What to Bring?</a>
+          </div>
+        </div>
+
+        <div class="dropdown">
+          <button class="dropbtn">Promos</button>
+          <div class="dropdown-content">
+            <a href="newarrivals.html">New Arrivals</a>
+            <a href="bestseller.html">Best Sellers</a>
+            <a href="limitedtime.html">Limited-Time Offers</a>
+            <a href="seasonalpromo.html">Seasonal Promos</a>
+          </div>
+        </div>
+
+        <div class="dropdown">
+          <button class="dropbtn">Contact Us</button>
+          <div class="dropdown-content">
+            <a href="reportissue.html">Report an Issue</a>
+            <a href="geninquiry.html">General Inquiry</a>
+            <a href="petcareadvice.html">Pet Care Advice</a>
+            <a href="sugg&fed.html">Feedback</a>
+          </div>
+        </div>
+
+        <div class="dropdown">
+          <button class="dropbtn">My Account</button>
+          <div class="dropdown-content">
+            <a href="myaccount.html">My Account</a>
+            <a href="orderhistory.html">Order History</a>
+            <a href="wishlist.html">Wishlist</a>
+            <a href="settings.html">Settings</a>
+          </div>
+
+      </ul>
+    </nav>
+  </header>
+
+  <section class="hero">
+    <div class="hero-content">
+      <div class="hero-logo">
+        <img src="image/your-logo.jpg.png" alt="Tropapets Logo" />
+      </div>
+      <div class="hero-text">
+        <h1>Come in, Tropapets!</h1>
+        <p>Where every tail wags with care.</p>
+        <button onclick="scrollToShopAndShowModal()">Shop Now</button>
+      </div>
+    </div>
+  </section>
+
+  <section id="shop" class="shop">
+    <h2>Your virtual destination for all your pets' needs!</h2>
+    <div class="modal hidden" id="shopModal">
+      <div class="modal-content">
+        <span class="close-btn" onclick="closeModal()">&times;</span>
+        <h3> Welcome to Tropapets Shop!</h3>
+        <p>Browse our latest pet items and services!</p>
+      </div>
+    </div>
+    <div class="products">
+      <div class="product-card">
+        <img src="image/Dog_Product.jpg" alt="Dog Food">
+        <h3>Dog Food</h3>
+        <p>High-quality wet & dry dog food</p>
+        <a href="petfood.html">
+          <button>Shop Now</button>
+        </a>
+      </div>
+      <div class="product-card">
+        <img src="image/cat-product-hub-desktop.avif" alt="Cat Food">
+        <h3>Cat Food</h3>
+        <p>High-quality wet & dry Cat food</p>
+        <a href="petfood.html">
+          <button>Shop Now</button>
+        </a>
+      </div>
+      <div class="product-card">
+        <img src="image/pet access.webp" alt="Pet Accessories">
+        <h3>Pet Accessories</h3>
+        <p>Stylish accessories for happy, comfy pets</p>
+        <a href="accessories.html">
+          <button>Shop Now</button>
+        </a>
+      </div>
+      
+      <div class="product-card">
+        <img src="image/supplements1.jpg" alt="Supplements">
+        <h3>Supplements</h3>
+        <p>Healthy supplements for strong, happy pets</p>
+        <a href="supplements.html">
+          <button>Shop Now</button>
+        </a>
+      </div>
+    </div>
+  </section>
+
+  <section class="contact-section">
+    <div class="contact-left">
+      <h2>Contact Us!</h2>
+      <form onsubmit="showThankYouAlert(event)">
+        <input type="text" placeholder="Your Name" required>
+        <input type="email" placeholder="Your Email" required>
+        <textarea placeholder="Your Message" required></textarea>
+        <button type="submit" class="send-message-btn">Send Message</button>
+      </form>
+      
+      <script>
+        function showThankYouAlert(event) {
+          event.preventDefault();
+          alert("Thank you for reaching out to Tropapets! We'll get back to you soon.");
+        }
+      </script>
+    </div>
+
+    <div class="contact-right">
+      <img src="image/your-logo.jpg.png" alt="Tropapets Logo" class="contact-logo">
+      <div class="business-info">
+        <p><strong>TROPAPETS</strong><br>
+        123 Main Street<br>
+        Dalig, City of Antipolo, Rizal<br>
+        +632 8123 45 67<br>
+        Email us at <a href="mailto:support@tropapets.com.ph">support@tropapets.com.ph</a></p>
+      </div>
+    </div>
+  </section>
+
+  <section class="about-section">
+    <div class="about-links">
+      <a href="aboutus.html">About Us</a>
+      <a href="blog.html">Blog</a>
+      <a href="return&exchange.html">Return & Exchange Policy</a>
+      <a href="press.html">Press</a>
+      <a href="FAQ.html">FAQ</a>
+    </div>
+  </section>
+
+  <div class="social-icons">
+      <a href="https://www.facebook.com/profile.php?id=61575562021302" target="_blank"><i class="fab fa-facebook fa-2x"></i></a>
+      <a href="https://www.instagram.com/trppets/" target="_blank"><i class="fab fa-instagram fa-2x"></i></a>
+      <a href="https://x.com/TropapetsPH" target="_blank"><i class="fab fa-x-twitter fa-2x"></i></a>
+    </div>
+
+  <footer>
+    <p>© 2025 Tropapets. All rights reserved.</p>
+  </footer>
+
+  <script src="javascript/script.js"></script>
+
+  <div id="chatbot-icon" style="position: fixed; bottom: 20px; right: 20px; background-color: #fa8a27; color: white; padding: 15px; border-radius: 50%; cursor: pointer; box-shadow: 0 4px 8px rgba(0,0,0,0.3); z-index: 1000;">
+    💬
+  </div>
+  
+  
+  <div id="chatbot-window" style="display: none; position: fixed; bottom: 80px; right: 20px; width: 300px; height: 400px; background-color: white; border: 2px solid #fa8a27; border-radius: 20px; box-shadow: 0 4px 12px rgba(0,0,0,0.3); overflow: hidden; font-family: 'Poppins', sans-serif; z-index: 1000;">
+    <div style="background-color: #fa8a27; color: white; padding: 10px; text-align: center; font-weight: bold;">
+      Tropapets Assistance
+    </div>
+    <div id="chat-messages" style="padding: 10px; height: 300px; overflow-y: auto; font-size: 14px;"></div>
+    <div style="display: flex; border-top: 1px solid #ccc;">
+      <input id="user-input" type="text" placeholder="Type a message..." style="flex: 1; border: none; padding: 10px; font-size: 14px;">
+      <button id="send-btn" style="background-color: #fa8a27; border: none; color: white; padding: 10px 15px; cursor: pointer;">Send</button>
+    </div>
+  </div>
+  
+  <script>
+    const chatbotIcon = document.getElementById('chatbot-icon');
+    const chatbotWindow = document.getElementById('chatbot-window');
+    const sendBtn = document.getElementById('send-btn');
+    const userInput = document.getElementById('user-input');
+    const chatMessages = document.getElementById('chat-messages');
+  
+    
+    chatbotIcon.addEventListener('click', () => {
+      chatbotWindow.style.display = chatbotWindow.style.display === 'none' ? 'block' : 'none';
+    });
+  
+   
+    sendBtn.addEventListener('click', sendMessage);
+    userInput.addEventListener('keypress', function (e) {
+      if (e.key === 'Enter') {
+        sendMessage();
+      }
+    });
+  
+    function sendMessage() {
+      const message = userInput.value.trim();
+      if (message) {
+        displayMessage('You: ' + message, 'user');
+        botReply(message);
+        userInput.value = '';
+      }
+    }
+  
+  
+    function displayMessage(message, sender) {
+      const msgDiv = document.createElement('div');
+      msgDiv.textContent = message;
+      msgDiv.style.margin = '5px 0';
+      msgDiv.style.color = sender === 'bot' ? '#fa8a27' : '#333';
+      chatMessages.appendChild(msgDiv);
+      chatMessages.scrollTop = chatMessages.scrollHeight;
+    }
+  
+    
+    function botReply(userMessage) {
+      let response = '';
+  
+      if (userMessage.toLowerCase().includes('hello') || userMessage.toLowerCase().includes('hi')) {
+        response = 'Hello! How can Tropapets assist you today?';
+      } else if (userMessage.toLowerCase().includes('services')) {
+        response = 'We offer vet consultations, grooming, boarding, and more! Visit our Services page!';
+      } else if (userMessage.toLowerCase().includes('promo') || userMessage.toLowerCase().includes('promotion')) {
+        response = 'Check out our latest promos for dogs and cats! Visit the Promotions section!';
+      } else if (userMessage.toLowerCase().includes('contact')) {
+        response = 'You can contact us through the Contact Us page or send us a message on Facebook!';
+      } else if (userMessage.toLowerCase().includes('hours') || userMessage.toLowerCase().includes('open')) {
+        response = 'We are open daily from 9:00 AM to 7:00 PM!';
+      } else {
+        response = 'Sorry, I didn’t quite understand. Try typing "services", "promo", "contact", or "hours".';
+      }
+  
+      setTimeout(() => {
+        displayMessage('Tropapets Bot: ' + response, 'bot');
+      }, 600);
+    }
+  </script>
+
+  
+</body>
+</html>
